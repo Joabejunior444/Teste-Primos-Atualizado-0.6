@@ -1,0 +1,370 @@
+/* --- VARIÁVEIS E BASE --- */
+:root {
+    --neon-green: #00ff88;
+    --neon-pink: #ff0077;
+    --neon-blue: #00d9ff;
+    --dark-bg: #050505;
+    --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    margin: 0;
+    padding-bottom: 50px;
+    overflow-x: hidden;
+}
+
+/* --- CABEÇALHO --- */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.logo-primos {
+    font-size: 1.2rem;
+    font-weight: 900;
+    text-shadow: 0 0 10px var(--neon-blue);
+    margin: 0;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+}
+
+/* --- GRADE DE CONFIGURAÇÃO (O segredo do layout) --- */
+.config-container {
+    padding: 10px;
+}
+
+.config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Cria as 2 colunas da sua imagem */
+    gap: 15px;
+}
+
+.config-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 150px;
+    text-align: center;
+}
+
+.card-label {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.card-value {
+    font-size: 1.8rem;
+    font-weight: 900;
+}
+
+.card-value-small {
+    font-size: 1.1rem;
+    color: var(--neon-blue);
+    font-weight: 900;
+}
+
+/* --- CONTROLES E BOTÕES --- */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-step {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.btn-start-game {
+    width: 90%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 18px;
+    border-radius: 50px;
+    font-family: 'Orbitron';
+    font-weight: 900;
+    margin: 30px auto;
+    display: block;
+    text-transform: uppercase;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+/* --- CARD ESPECIAL (MODO CHAOS) --- */
+.chaos-card {
+    background: linear-gradient(145deg, #1f0505, #050505);
+    border: 1px solid var(--neon-pink);
+    position: relative;
+}
+
+.plus-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: gold;
+    color: black;
+    font-size: 0.5rem;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn-activate {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-family: 'Orbitron';
+    font-size: 0.7rem;
+}
+
+/* --- SWITCH (CHAVE LIGA/DESLIGA) --- */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #333;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px; width: 20px;
+    left: 4px; bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider { background-color: var(--neon-green); }
+input:checked + .slider:before { transform: translateX(22px); }
+/* --- Aplicando Cursor Pointer em tudo que é clicável --- */
+
+/* Cards de configuração e botões gerais */
+.config-card, 
+.icon-btn, 
+.btn-step, 
+.btn-start-game, 
+.btn-activate,
+.plus-tag {
+    cursor: pointer;
+}
+
+/* Elementos do Switch (Dica) */
+.switch, 
+.slider {
+    cursor: pointer;
+}
+
+/* Inputs e botões dentro do Modal de Nomes */
+#modal-names button,
+.player-input {
+    cursor: pointer;
+}
+
+/* Efeito visual ao passar o mouse (opcional, mas fica top) */
+.config-card:hover {
+    border-color: var(--neon-blue);
+    background: rgba(255, 255, 255, 0.08);
+    transition: 0.3s;
+}
+
+.btn-start-game:active {
+    transform: scale(0.98);
+}
+/* Estilo para Categorias Bloqueadas */
+.config-card.locked {
+    position: relative;
+    border: 1px solid rgba(255, 215, 0, 0.3); /* Borda dourada fraca */
+    background: rgba(20, 20, 20, 0.8);
+    overflow: hidden;
+}
+
+.lock-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    z-index: 2;
+}
+
+.config-card.locked p, 
+.config-card.locked span:not(.lock-icon) {
+    opacity: 0.3; /* Deixa o conteúdo original "apagadinho" */
+}
+
+.config-card.locked:active {
+    border-color: gold;
+    transform: scale(0.95);
+}
+/* Estilo para o Modal de Revelação */
+.reveal-card {
+    background: linear-gradient(145deg, #0f0f13, #1a1a25);
+    border: 2px solid var(--neon-blue);
+    border-radius: 20px;
+    padding: 40px 20px;
+    margin: 20px 0;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de "Scanner" passando no fundo */
+.reveal-card::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(0, 243, 255, 0.05), transparent);
+    animation: scan 3s infinite linear;
+}
+
+@keyframes scan {
+    0% { top: -100%; }
+    100% { top: 100%; }
+}
+
+.reveal-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.role-text {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    z-index: 2;
+    position: relative;
+    white-space: pre-line; /* Isso permite que o \n do JavaScript pule linha */
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* Container do Scanner */
+.scanner-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* O círculo que gira */
+.scanner-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top: 3px solid var(--neon-blue);
+    border-bottom: 3px solid var(--neon-blue);
+    border-radius: 50%;
+    animation: rotate-scanner 2s linear infinite;
+}
+
+/* A linha de laser que sobe e desce */
+.scanner-line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue);
+    top: 50%;
+    animation: scan-line 2s ease-in-out infinite;
+}
+
+@keyframes rotate-scanner {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes scan-line {
+    0%, 100% { top: 10%; opacity: 0.2; }
+    50% { top: 90%; opacity: 1; }
+}
+
+/* Estilo para a palavra secreta quando revelada */
+.secret-word-active {
+    font-size: 2.2rem;
+    color: #fff;
+    text-shadow: 0 0 20px var(--neon-blue);
+    font-family: 'Orbitron', sans-serif;
+    animation: glitch-appear 0.3s ease;
+}
+
+@keyframes glitch-appear {
+    0% { transform: skew(10deg); opacity: 0; }
+    50% { transform: skew(-10deg); opacity: 0.5; }
+    100% { transform: skew(0deg); opacity: 1; }
+}
+/* Remove a barra de rolagem de todas as páginas e modais */
+html, body, .modal-full-noir, .config-container {
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE e Edge */
+}
+
+/* Chrome, Safari, Edge e Opera */
+*::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Garante que o scroll continue funcionando no corpo do site */
+body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; /* Suavidade no celular */
+}

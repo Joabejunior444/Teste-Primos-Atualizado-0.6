@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Assassino | Primos Games</title>
+    <link rel="stylesheet" href="css/impostor.css">
+    <link rel="stylesheet" href="css/assassino.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="game-header">
+        <button class="icon-btn" onclick="location.href='index.html'">←</button>
+        <h1 class="logo-primos">ASSASSINO</h1>
+        <button class="icon-btn" onclick="openHelp()">?</button>
+    </header>
+
+    <main class="config-container">
+    <div class="config-grid">
+        <div class="config-card" onclick="openNames()">
+            <div class="card-content-noir">
+                <span class="emoji-main-card">👤</span>
+                <div class="card-text-info">
+                    <p class="label-noir">Jogadores</p>
+                    <span class="value-noir" id="p-count">5</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="config-card" onclick="openRoles()">
+            <div class="card-content-noir">
+                <span class="emoji-main-card">🎭</span>
+                <div class="card-text-info">
+                    <p class="label-noir-bold">Papéis</p>
+                    <p class="sublabel-noir">Configurar distribuição</p>
+                </div>
+            </div>
+        </div>
+
+       <div class="config-card">
+    <div class="card-padding-noir" style="display: flex; justify-content: center; align-items: center; width: 100%;">
+        
+        <div class="narrador-control-container" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <div class="help-circle" onclick="openNarradorDetail()" style="cursor: pointer; width: 30px; height: 30px; border: 2px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Orbitron', sans-serif; color: #fff; font-weight: bold; font-size: 18px; transition: 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">
+                ?
+            </div>
+            
+            <span style="font-family: 'Orbitron'; font-size: 0.7rem; color: #fff; letter-spacing: 1px; font-weight: bold;">NARRADOR</span>
+            
+            <label class="switch">
+                <input type="checkbox" id="narrator-toggle">
+                <span class="slider round"></span>
+            </label>
+        </div>
+        </div>
+</div>
+
+    <div class="config-card premium-card" onclick="openPrimosPlus()" style="background: #131313; border: 1px solid #222; border-radius: 20px; padding: 20px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 120px; cursor: pointer; transition: 0.3s;">
+    
+    <div style="position: absolute; top: 12px; right: 12px; background: #ffcc00; color: #000; font-family: 'Orbitron'; font-weight: 900; font-size: 0.6rem; padding: 3px 8px; border-radius: 6px; display: flex; align-items: center; gap: 4px;">
+        <span>👑</span> PLUS
+    </div>
+
+    <div style="text-align: center;">
+        <div style="font-size: 2rem; margin-bottom: 8px; filter: drop-shadow(0 0 10px rgba(0, 183, 255, 0.4));">🔊</div>
+        <h3 style="color: #fff; font-family: 'Orbitron'; font-size: 1.1rem; margin: 0; letter-spacing: 1px; font-weight: bold;">Vozes Plus</h3>
+    </div>
+
+</div>
+    </div>
+
+    <div class="start-wrapper" style="display: flex; justify-content: center; margin-top: 30px; padding-bottom: 20px;">
+        <button class="btn-pill-start" onclick="iniciarJogo()">Iniciar</button>
+    </div>
+</main>
+
+    <section id="modal-roles" class="modal-full-noir" style="display: none;">
+    <header class="game-header">
+        <button class="icon-btn" onclick="closeRoles()">←</button>
+        <h2 class="header-title" style="font-family: 'Orbitron';">CONFIGURAR PAPÉIS</h2>
+        <button class="icon-btn" onclick="resetRoles()">🔄</button>
+    </header>
+
+    <div class="roles-list-container" style="padding: 20px; display: flex; flex-direction: column; gap: 15px;">
+        
+        <div class="role-item-noir" style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 15px; border-radius: 20px;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span style="font-size: 1.8rem; background: rgba(255,0,0,0.1); padding: 10px; border-radius: 12px;">🔪</span>
+                <div>
+                    <p style="font-family: 'Orbitron'; color: #fff; margin: 0; font-weight: bold; font-size: 0.9rem;">ASSASSINO</p>
+                    <span onclick="openRoleDetail('mafia')" style="color: #666; font-size: 0.7rem; text-decoration: underline; cursor: pointer;">MAIS INFORMAÇÕES</span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px; background: #000; padding: 5px 15px; border-radius: 50px; border: 1px solid #333;">
+                <button class="btn-step-mini" onclick="updateRole('mafia', -1)" style="background:none; border:none; color:#ffcc00; font-size:1.5rem; cursor:pointer;">-</button>
+                <span id="count-mafia" style="font-family:'Orbitron'; color:#fff; font-weight:bold; min-width:20px; text-align:center;">1</span>
+                <button class="btn-step-mini" onclick="updateRole('mafia', 1)" style="background:none; border:none; color:#ffcc00; font-size:1.5rem; cursor:pointer;">+</button>
+            </div>
+        </div>
+
+        <div class="role-item-noir" style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 15px; border-radius: 20px;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span style="font-size: 1.8rem; background: rgba(0,100,255,0.1); padding: 10px; border-radius: 12px;">🔍</span>
+                <div>
+                    <p style="font-family: 'Orbitron'; color: #fff; margin: 0; font-weight: bold; font-size: 0.9rem;">DETETIVE</p>
+                    <span onclick="openRoleDetail('detetive')" style="color: #666; font-size: 0.7rem; text-decoration: underline; cursor: pointer;">MAIS INFORMAÇÕES</span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px; background: #000; padding: 5px 15px; border-radius: 50px; border: 1px solid #333;">
+                <button class="btn-step-mini" onclick="updateRole('detetive', -1)" style="background:none; border:none; color:#ffcc00; font-size:1.5rem; cursor:pointer;">-</button>
+                <span id="count-detetive" style="font-family:'Orbitron'; color:#fff; font-weight:bold; min-width:20px; text-align:center;">1</span>
+                <button class="btn-step-mini" onclick="updateRole('detetive', 1)" style="background:none; border:none; color:#ffcc00; font-size:1.5rem; cursor:pointer;">+</button>
+            </div>
+        </div>
+
+        <div class="role-item-noir" style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 15px; border-radius: 20px;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span style="font-size: 1.8rem; background: rgba(0,255,100,0.1); padding: 10px; border-radius: 12px;">💉</span>
+                <div>
+                    <p style="font-family: 'Orbitron'; color: #fff; margin: 0; font-weight: bold; font-size: 0.9rem;">MÉDICO</p>
+                    <span onclick="openRoleDetail('medico')" style="color: #666; font-size: 0.7rem; text-decoration: underline; cursor: pointer;">MAIS INFORMAÇÕES</span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px; background: #000; padding: 5px 15px; border-radius: 50px; border: 1px solid #333;">
+                <button class="btn-step-mini" onclick="updateRole('medico', -1)" style="background:none; border:none; color:#ffcc00; font-size:1.5rem; cursor:pointer;">-</button>
+                <span id="count-medico" style="font-family:'Orbitron'; color:#fff; font-weight:bold; min-width:20px; text-align:center;">1</span>
+                <button class="btn-step-mini" onclick="updateRole('medico', 1)" style="background:none; border:none; color:#ffcc00; font-size:1.5rem; cursor:pointer;">+</button>
+            </div>
+        </div>
+
+        <div class="role-item-noir" style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.1); padding: 15px; border-radius: 20px; opacity: 0.8;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span style="font-size: 1.8rem; padding: 10px;">👤</span>
+                <div>
+                    <p style="font-family: 'Orbitron'; color: #888; margin: 0; font-weight: bold; font-size: 0.9rem;">CIVIL</p>
+                    <span style="color: #444; font-size: 0.7rem;">Papel automático</span>
+                </div>
+            </div>
+            <div style="padding-right: 20px;">
+                <span id="count-civil" style="font-family:'Orbitron'; color:#888; font-weight:bold; font-size: 1.2rem;">2</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-totals-noir" style="background: rgba(0,0,0,0.4); padding: 20px; margin: 20px; border-radius: 20px; border: 1px solid rgba(255,204,0,0.1);">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span style="color: #666; font-size: 0.8rem; font-family: 'Orbitron';">DISTRIBUIÇÃO:</span>
+            <span id="total-roles" style="color: #ffcc00; font-family: 'Orbitron'; font-weight: bold;">5</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+            <span style="color: #666; font-size: 0.8rem; font-family: 'Orbitron';">JOGADORES:</span>
+            <span id="total-players-display" style="color: #fff; font-family: 'Orbitron'; font-weight: bold;">5</span>
+        </div>
+    </div>
+
+    <button class="btn-confirm-noir" onclick="closeRoles()" style="margin: 0 20px 20px 20px; width: calc(100% - 40px);">SALVAR CONFIGURAÇÃO</button>
+</section>
+
+    <section id="modal-role-detail" class="modal-full-noir" style="display: none; justify-content: center; align-items: center; z-index: 12000; background: rgba(0,0,0,0.8);">
+        <div style="padding: 30px; max-width: 450px; text-align: center; background: #16161d; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(15px);">
+            <span id="detail-icon" style="font-size: 4rem; display: block; margin-bottom: 10px;"></span>
+            <h2 id="detail-title" class="logo-primos" style="font-size: 1.8rem; margin-bottom: 15px; color: white;"></h2>
+            <p id="detail-description" style="color: #bbb; font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px; font-family: 'Orbitron';"></p>
+            <button class="btn-confirm-noir" onclick="closeRoleDetail()">ENTENDI</button>
+        </div>
+    </section>
+
+    <section id="modal-help" class="modal-full-noir" style="display: none; justify-content: center; align-items: center; z-index: 10000;">
+        <div style="padding: 30px; max-width: 500px; text-align: left;">
+            <h2 class="logo-primos" style="margin-bottom: 20px; font-size: 1.5rem;">COMO JOGAR</h2>
+            <div class="help-box">
+                <p><strong>🔪 ASSASSINO:</strong> Deve eliminar os cidadãos sem ser pego.</p>
+                <p><strong>🔍 DETETIVE:</strong> Investiga uma pessoa por rodada para achar o assassino.</p>
+                <p><strong>💉 MÉDICO:</strong> Escolhe alguém para salvar do ataque do assassino.</p>
+                <p><strong>👤 VÍTIMA (CIVIL):</strong> Deve usar o debate para descobrir quem mente.</p>
+            </div>
+            <button class="btn-confirm-noir" onclick="closeHelp()" style="margin-top: 30px;">ENTENDI</button>
+        </div>
+    </section>
+
+    <section id="modal-names" class="modal-full-noir" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0b0b0e; z-index: 9999; padding: 20px; overflow-y: auto;">
+        <header class="game-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <button class="icon-btn" onclick="closeNames()">←</button>
+            <h2 class="header-title" style="font-family: 'Orbitron'; color: white;">JOGADORES</h2>
+            <div style="width: 40px;"></div> 
+        </header>
+
+        <div id="names-container" style="margin-top: 10px;"></div>
+
+        <div style="margin-top: 30px; padding-bottom: 40px;">
+            <button class="btn-confirm-noir" onclick="saveNames()">Confirmar</button>
+        </div>
+    </section>
+
+    <script src="js/assassino.js"></script>
+    <script>
+        function openHelp() { document.getElementById('modal-help').style.display = 'flex'; }
+        function closeHelp() { document.getElementById('modal-help').style.display = 'none'; }
+    </script>
+  <section id="modal-passagem" class="modal-noir-premium" style="display: none;">
+        <div class="game-container-reveal">
+            
+            <div id="step-identidade" class="fade-in">
+                <div class="avatar-detective">🕵️‍♂️</div>
+                <p class="txt-confidencial">INFORMAÇÕES CONFIDENCIAIS PARA</p>
+                <h1 id="nome-proximo" class="txt-player-name-reveal">Jogador</h1>
+                <button class="btn-verify" onclick="irParaCartaFechada()">
+                    <span class="fingerprint-icon">🖐️</span> Verificar identidade
+                </button>
+            </div>
+
+            <div id="step-carta" style="display: none;">
+    <div class="flip-card">
+        <div class="flip-card-inner" id="card-inner">
+            <div class="flip-card-front" onclick="virarCarta()">
+                <div class="lock-wrapper">
+                    <span class="lock-emoji">🔒</span>
+                    <p class="txt-top-secret">MUITO SECRETO</p>
+                    <span class="txt-tap">TOQUE PARA DESCRIPTOGRAFAR</span>
+                </div>
+            </div>
+            <div class="flip-card-back" id="main-card">
+    <p class="card-subtitle">SEU PAPEL NA MISSÃO</p>
+    
+    <div id="role-emoji-container" class="emoji-animated-pro">❓</div>
+    <h2 id="role-title-big" class="role-title-reveal">PAPEL</h2>
+
+    <div class="role-info-scroll">
+        <p id="role-desc-text" class="role-desc-reveal">Descrição...</p>
+    </div>
+
+    <button id="btn-next-player" class="btn-next-player" style="display: none;" onclick="proximoTurno()">
+        <span class="check-icon">✔</span> PRÓXIMO JOGADOR
+    </button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+        <div id="step-final" style="display: none; text-align: center; padding: 20px; opacity: 0;">
+                <div class="avatar-detective">📁</div>
+                <h1 class="logo-primos" style="font-size: 2rem; color: white;">MISSÃO ATRIBUÍDA</h1>
+                <p class="txt-confidencial" style="margin-bottom: 30px;">TODOS OS JOGADORES JÁ CONHECEM SEUS PAPÉIS.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 300px; margin: 0 auto;">
+    
+    <button onclick="reiniciarSorteioAutomatico()" style="
+        width: 100%; 
+        height: 55px; 
+        background: #0b0b0e; 
+        border: 1px solid #333; 
+        color: white; 
+        border-radius: 20px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        gap: 12px; 
+        font-family: 'Orbitron'; 
+        font-size: 0.75rem; 
+        letter-spacing: 1px;
+        cursor: pointer;">
+        <span style="font-size: 1.1rem;">🔄</span> PRÓXIMA PARTIDA
+    </button>
+
+    <button onclick="voltarParaConfiguracao()" style="
+        width: 100%; 
+        height: 55px; 
+        background: #ffffff; 
+        border: none; 
+        color: #000; 
+        border-radius: 20px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        gap: 12px; 
+        font-family: 'Orbitron'; 
+        font-size: 0.75rem; 
+        font-weight: 900;
+        letter-spacing: 1px;
+        cursor: pointer;">
+        <span style="font-size: 1.1rem;">⚙️</span> MENU PRINCIPAL
+    </button>
+
+</div>
+
+        </div> 
+    </section>
+
+    <script src="js/assassino.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,388 @@
+:root {
+        --neon-green: #00ff88;
+        --neon-pink: #ff0077;
+        --neon-blue: #00d9ff;
+        --dark-bg: #050505;
+        --card-bg: rgba(25, 25, 35, 0.9); /* Um pouco mais sólido para leitura */
+    }
+
+    * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent; /* Remove brilho azul ao tocar */
+    }
+
+    body {
+        background-color: var(--dark-bg);
+        color: white;
+        font-family: 'Orbitron', sans-serif;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+        /* Espaço inferior maior para o banner não cobrir os últimos jogos */
+        padding-bottom: 100px; 
+    }
+
+    /* Estrelas de fundo */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #050505 100%);
+        z-index: -1;
+    }
+    @keyframes pulse-radar {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.3); opacity: 0; }
+}
+
+    header {
+        padding: 40px 20px 20px;
+        text-align: center;
+        border-bottom: 2px solid var(--neon-green);
+    }
+
+    .logo-primos {
+        font-size: 1.8rem; /* Reduzido levemente para caber em telas menores sem quebrar */
+        font-weight: 900;
+        text-transform: uppercase;
+        text-shadow: 2px 2px var(--neon-pink), -2px -2px var(--neon-blue);
+        letter-spacing: 2px;
+    }
+
+    section { 
+        padding: 15px; /* Margens laterais padrão de mobile */
+    }
+
+    .section-title {
+        color: var(--neon-green);
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        margin: 20px 0 15px 5px;
+        text-transform: uppercase;
+    }
+
+    /* Card Destaque Responsivo */
+    /* ESTILO DA CAPA DO IMPOSTOR COM ESTRELAS */
+/* CAPA COM ANIMAÇÃO DE ESTRELAS */
+.featured-card {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background-color: #000000;
+    
+    /* Estrelas de Pixel */
+    background-image: 
+        radial-gradient(2px 2px at 10% 20%, #ffffff 100%, transparent 0),
+        radial-gradient(2px 2px at 30% 50%, #ffffff 100%, transparent 0),
+        radial-gradient(3px 3px at 50% 10%, #ffffff 100%, transparent 0),
+        radial-gradient(2px 2px at 70% 80%, #ffffff 100%, transparent 0),
+        radial-gradient(2px 2px at 90% 30%, #ffffff 100%, transparent 0),
+        radial-gradient(2px 2px at 15% 75%, #ffffff 100%, transparent 0),
+        radial-gradient(2px 2px at 80% 60%, #ffffff 100%, transparent 0);
+    background-size: 250px 250px;
+    
+    /* AQUI ESTÁ A ANIMAÇÃO */
+    animation: moverEstrelas 20s linear infinite;
+    
+    border: 3px solid #ff0055;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* LÓGICA DA ANIMAÇÃO (Faz o fundo deslizar infinitamente) */
+@keyframes moverEstrelas {
+    from { background-position: 0 0; }
+    to { background-position: 0 250px; } /* Faz as estrelas descerem */
+}
+
+/* TÍTULO VERMELHO (Igual à imagem) */
+.impostor-title-pixel {
+    font-family: 'Orbitron', sans-serif;
+    color: #ff0000;
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0;
+    z-index: 5;
+    text-shadow: 4px 4px #4a0000;
+    pointer-events: none; /* Garante que o clique passe para o card */
+}
+
+.badge-hyped {
+    position: absolute;
+    top: 15px;
+    left: -20px;
+    background: #ff0055;
+    color: white;
+    padding: 5px 30px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    transform: rotate(-30deg);
+    z-index: 10;
+}
+
+.stats-pixel {
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+    color: #00f3ff;
+    font-size: 0.6rem;
+    font-weight: bold;
+    z-index: 10;
+}
+
+/* CAPA ESTILO PIXEL ART ESPACIAL */
+.featured-card {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background-color: #000000; /* Preto Puro */
+    
+    /* Gerando estrelas quadradas (Pixel Art) */
+    background-image: 
+        radial-gradient(2px 2px at 10% 20%, #ffffff 100%, transparent 0),
+        radial-gradient(2px 2px at 30% 50%, #ffffff 100%, transparent 0),
+        radial-gradient(3px 3px at 50% 10%, #ffffff 100%, transparent 0),
+        radial-gradient(2px 2px at 70% 80%, #ffffff 100%, transparent 0),
+        radial-gradient(2px 2px at 90% 30%, #ffffff 100%, transparent 0),
+        radial-gradient(2px 2px at 15% 75%, #ffffff 100%, transparent 0),
+        radial-gradient(2px 2px at 80% 60%, #ffffff 100%, transparent 0);
+    background-size: 200px 200px;
+    
+    border: 3px solid #ff0055; /* Borda Rosa Choque */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+/* O TEXTO "IMPOSTOR" CENTRALIZADO IGUAL À IMAGEM */
+.impostor-title-pixel {
+    font-family: 'Orbitron', sans-serif; /* Use uma fonte pixel se tiver, ou Orbitron */
+    color: #ff0000; /* Vermelho vibrante */
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: capitalize;
+    letter-spacing: 2px;
+    margin: 0;
+    z-index: 5;
+    /* Efeito de brilho seco */
+    text-shadow: 4px 4px #4a0000; 
+}
+
+/* Selo HYPED inclinado igual à imagem */
+.badge-hyped {
+    position: absolute;
+    top: 15px;
+    left: -20px;
+    background: #ff0055;
+    color: white;
+    padding: 5px 30px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    transform: rotate(-30deg);
+    z-index: 10;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+}
+
+/* Informações de jogadores no canto */
+.stats-pixel {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    color: #00f3ff;
+    font-size: 0.6rem;
+    font-weight: bold;
+    z-index: 10;
+}
+    .badge-hyped {
+        position: absolute;
+        top: 12px; left: 12px;
+        background: var(--neon-pink);
+        font-size: 0.55rem;
+        padding: 4px 10px;
+        border-radius: 10px;
+        font-weight: bold;
+    }
+
+    /* Grade de Jogos Ajustada para Celular */
+    .games-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2 colunas como na imagem */
+        gap: 12px;
+    }
+
+    .game-card {
+        background: var(--card-bg);
+        height: 55vw; /* Altura proporcional à largura da tela */
+        max-height: 240px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 12px;
+        transition: transform 0.2s;
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    /* Título dos jogos nos cards */
+    .game-card h4 {
+        margin: 0;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        line-height: 1.2;
+        font-weight: 900;
+        text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+    }
+
+    .player-count {
+        position: absolute;
+        top: 10px; right: 10px;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(4px);
+        font-size: 0.55rem;
+        padding: 4px 8px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .new-tag {
+        position: absolute;
+        top: 10px; left: 10px;
+        background: gold;
+        color: black;
+        font-size: 0.55rem;
+        font-weight: 800;
+        padding: 4px 8px;
+        border-radius: 6px;
+    }
+
+    /* Primos Plus (Banner Flutuante) */
+    .plus-banner {
+        position: fixed;
+        bottom: 25px;
+        left: 5%;
+        right: 5%;
+        width: 90%; /* Ocupa quase a largura toda no mobile */
+        background: linear-gradient(90deg, #ff8c00, #ff4b2b);
+        padding: 16px;
+        border-radius: 50px;
+        font-weight: bold;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        z-index: 1000;
+        font-size: 1rem;
+        text-transform: uppercase;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Loading Screen Responsivo */
+    #loading-screen {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: #050505;
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 0.5s ease;
+    }
+
+    .loader-content {
+        text-align: center;
+        width: 70%;
+    }
+
+    .loading-bar-container {
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        margin: 25px 0;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    #progress-bar {
+        width: 0%;
+        height: 100%;
+        background: var(--neon-green);
+        box-shadow: 0 0 15px var(--neon-green);
+        transition: width 0.3s;
+    }
+
+    #status-text {
+        font-size: 0.55rem;
+        letter-spacing: 3px;
+        color: var(--neon-blue);
+        animation: blink 1s infinite;
+        text-transform: uppercase;
+    }
+
+    @keyframes blink { 50% { opacity: 0.4; } }
+/* Organiza o texto dentro da capa */
+.featured-content {
+    position: relative;
+    z-index: 2; /* Garante que o texto fique acima do brilho e das estrelas */
+    padding: 10px;
+}
+
+.featured-content h2 {
+    font-size: 1.3rem;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.highlight-pink {
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+}
+
+.player-info {
+    font-size: 0.7rem;
+    color: var(--neon-blue);
+    margin-top: 5px;
+    font-weight: bold;
+}
+/* Remove a barra de rolagem de todas as páginas e modais */
+html, body, .modal-full-noir, .config-container {
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE e Edge */
+}
+
+/* Chrome, Safari, Edge e Opera */
+*::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Garante que o scroll continue funcionando no corpo do site */
+body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; /* Suavidade no celular */
+}
+.game-card {
+    background-size: cover;    /* Faz a imagem cobrir todo o card */
+    background-position: center; /* Centraliza o assassino no meio */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Mantém as tags no topo e o nome embaixo */
+    position: relative;
+    overflow: hidden;
+    /* Adicione as medidas que você já usa, ex: width: 300px; height: 150px; */
+}

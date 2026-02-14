@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primos Games | Arcade Division</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+</style>
+</head>
+<body> 
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="logo-primos">PRIMOS</div>
+            <div class="loading-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+            <p id="status-text">INICIALIZANDO SISTEMAS...</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-primos">PRIMOS GAMES</div>
+    </header>
+
+    <section>
+        <p class="section-title">// DESTAQUE_DO_DIA</p>
+
+<div class="featured-card" onclick="location.href='impostor.html'" style="cursor: pointer;">
+    <span class="badge-hyped">🚀 HYPED</span>
+    
+    <h2 class="impostor-title-pixel">Impostor</h2>
+
+    <div class="stats-pixel">
+        👤 3-20 JOGADORES
+    </div>
+</div>
+        </div>
+
+        <p class="section-title">// TODOS_OS_JOGOS</p>
+        <div class="games-grid">
+            
+            <div class="game-card" onclick="location.href='assassino.html'" 
+     style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent), url('png/Gemini_Generated_Image_oyjicooyjicooyji.png');">
+    <span class="player-count">👤 5-20</span>
+    <h4 style="color: #ff4b2b;">ASSASSINO</h4>
+        </div>
+
+            <div class="game-card" onclick="location.href='pingpong.html'">
+                <span class="player-count">👤 2</span>
+                <h4 style="color: var(--neon-green);">PING PONG</h4>
+            </div>
+
+            <div class="game-card" onclick="location.href='bomba.html'">
+                <span class="player-count">👤 2-10</span>
+                <h4 style="color: #ffcc00;">BOMBA RELOGIO
+                </h4>
+            </div>
+
+            <div class="game-card" onclick="location.href='palavra-proibida.html'">
+                <span class="player-count">👤 2-10</span>
+                <h4 style="color: var(--neon-blue);">palavra <br> proibida</h4>
+            </div>
+
+            <div class="game-card" onclick="location.href='mimica.html'">
+                <span class="player-count">👤 2-10</span>
+                <h4 style="color: var(--neon-pink);">MÍMICA</h4>
+            </div>
+
+            <div class="game-card" onclick="location.href='sete-palavras.html'">
+                <span class="player-count">👤 2-10</span>
+                <h4> SETE PALAVRAS</h4>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="plus-banner">
+        👑 Primos Plus
+    </div>
+
+    <script>
+        function simularLoading() {
+            let progresso = 0;
+            const barra = document.getElementById('progress-bar');
+            const tela = document.getElementById('loading-screen');
+            const intervalo = setInterval(() => {
+                progresso += Math.random() * 20;
+                if (progresso >= 100) {
+                    progresso = 100;
+                    clearInterval(intervalo);
+                    setTimeout(() => {
+                        tela.style.opacity = '0';
+                        setTimeout(() => tela.style.display = 'none', 500);
+                    }, 500);
+                }
+                barra.style.width = progresso + "%";
+            }, 150);
+        }
+        window.onload = simularLoading;
+    </script>
+    
+
+ 
+</body>
+</html>

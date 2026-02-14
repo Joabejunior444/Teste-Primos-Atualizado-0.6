@@ -1,0 +1,555 @@
+/* 1. Remove a barra do documento inteiro (HTML e BODY) */
+html, body {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE e Edge antigo */
+    overflow-x: hidden; /* Evita que a tela dance para os lados */
+}
+
+/* 2. Remove a barra em navegadores Chrome, Safari, Edge e Opera */
+html::-webkit-scrollbar, 
+body::-webkit-scrollbar,
+.modal-full-noir::-webkit-scrollbar,
+#modal-names::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* 3. Garante que o scroll continue funcionando mesmo sem a barra visual */
+body {
+    overflow-y: auto; 
+    -webkit-overflow-scrolling: touch; /* Melhora o deslize no iPhone/Android */
+}/* Efeito de Iluminação e Fundo */
+body {
+    background: #0b0b0e url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+    margin: 0;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    overflow-x: hidden;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+    overflow-y: scroll; /* Garante que o scroll continue funcionando */
+}
+/* Esconde a barra para Chrome, Safari e Opera */
+body::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(255, 180, 50, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    
+}
+
+/* Container Principal */
+.config-container {
+    background: rgba(15, 15, 20, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 20px;
+    margin: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Estilo dos Cards do Grid */
+.config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.card-content-noir {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.label-noir { color: #888; font-size: 0.8rem; margin: 0; }
+.label-noir-bold { font-weight: bold; margin: 0; font-size: 0.9rem; }
+.sublabel-noir { color: #666; font-size: 0.6rem; margin: 0; }
+.value-noir { font-size: 2rem; font-weight: bold; }
+
+/* Modal de Papéis */
+.modal-full-noir {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0b0b0e;
+    z-index: 5000;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.role-item-noir {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+
+.role-info { display: flex; align-items: center; gap: 12px; }
+.role-icon { font-size: 1.5rem; }
+.role-name-text { font-weight: bold; margin: 0; }
+.role-info-link { color: #666; font-size: 0.7rem; text-decoration: underline; }
+
+.role-controls-noir {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-step-mini {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.footer-totals-noir {
+    background: rgba(255,255,255,0.03);
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: auto;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+.btn-confirm-noir {
+    width: 100%;
+    padding: 18px;
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.05); /* Fundo quase transparente */
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borda sutil */
+    border-radius: 50px; /* Bem arredondado como na foto */
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-confirm-noir:active {
+    background: white;
+    color: black;
+    transform: scale(0.98); /* Efeito de clique */
+}/* Centraliza o botão Iniciar na parte de baixo */
+.start-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* Estilo Pílula do botão Iniciar */
+.btn-pill-start {
+    width: 85%;
+    padding: 15px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-family: 'Orbitron';
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+/* Ícone do Astronauta no Card */
+.astronauta-icon-main {
+    width: 75px;
+    height: auto;
+    margin-bottom: 5px;
+}
+
+.emoji-main-card {
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+/* Estilo da caixa de ajuda */
+.help-box p {
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: #ccc;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 5px;
+}
+/* Estilo para os inputs de nomes no Modal de Jogadores */
+.player-input-noir {
+    flex-grow: 1;
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: 'Orbitron';
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+.player-input-noir:focus {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+}
+#modal-names::-webkit-scrollbar {
+    display: none;
+}
+
+#modal-names {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+/* Ajuste de scroll para modais longos (como a lista de nomes) */
+#modal-names {
+    overflow-y: auto;
+    padding-bottom: 50px; /* Espaço para não cobrir o botão de confirmar */
+}
+
+/* Estilo para o Modal de Detalhes (aquele que abre no meio da tela) */
+#modal-role-detail {
+    background: rgba(0, 0, 0, 0.85) !important; /* Fundo escurecido atrás do card */
+    backdrop-filter: blur(8px);
+}
+
+/* Estilo do Card de Configuração quando é clicável */
+.config-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.config-card:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Tags de destaque (como o PLUS) */
+.premium-card {
+    position: relative;
+    border: 1px solid rgba(255, 215, 0, 0.3) !important; /* Borda dourada sutil */
+}
+
+.plus-tag-mini {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 0.6rem;
+    background: gold;
+    color: black;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-weight: 900;
+}
+.voices-card {
+    border: 1px solid rgba(0, 195, 255, 0.3) !important; /* Um azul neon sutil para som */
+}
+
+#status-vozes {
+    background: #555; /* Cor padrão desligado */
+    transition: background 0.3s;
+}
+
+.voices-active #status-vozes {
+    background: #00c3ff; /* Azul quando ligado */
+    color: black;
+}.premium-card {
+    border: 1px solid rgba(255, 215, 0, 0.2) !important; /* Borda dourada sutil */
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.05), transparent);
+    pointer-events: none;
+}
+.emoji-main-card {
+    font-size: 3rem; /* Tamanho grande para destacar no card */
+    margin-bottom: 5px;
+    display: block;
+}
+.modal-noir-premium {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(15px);
+    z-index: 20000;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.glass-container {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 40px;
+    padding: 40px;
+    width: 85%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.fingerprint-wrapper {
+    width: 100px; height: 100px;
+    margin: 30px auto;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+}
+
+.scan-line {
+    position: absolute; width: 100%; height: 2px;
+    background: #fff; box-shadow: 0 0 15px #fff;
+    animation: scan 2s infinite ease-in-out;
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+.txt-player-name { font-size: 2.2rem; margin: 10px 0; letter-spacing: 2px; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+.txt-status { color: #555; font-size: 0.7rem; letter-spacing: 3px; }
+
+.btn-done {
+    margin-top: 30px; width: 100%; padding: 15px;
+    background: #fff; color: #000; border: none;
+    border-radius: 50px; font-family: 'Orbitron'; font-weight: bold;
+}
+.card-deck {
+    position: relative;
+    width: 280px;
+    height: 380px;
+    margin: 20px auto;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-noir-top, .card-noir-bottom {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+/* Carta de Cima (Escura) */
+.card-noir-top {
+    background: #1a1a1f;
+    border: 2px solid #333;
+    z-index: 2;
+}
+
+/* Carta de Baixo (Cor de destaque Noir) */
+.card-noir-bottom {
+    background: #0b0b0e;
+    border: 2px solid rgba(255,255,255,0.1);
+    z-index: 1;
+}
+
+/* Animação quando clicado */
+.card-deck.active #card-capa {
+    transform: translateX(110%) rotate(10deg);
+    opacity: 0;
+}
+
+.card-deck.active #card-revelado {
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+.lock-icon { font-size: 3rem; margin-bottom: 10px; display: block; }
+.divider { width: 40px; height: 2px; background: #555; margin: 15px auto; }
+/* Container Principal */
+.game-container-reveal {
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+/* Avatar e Botão de Verificar */
+.avatar-detective { font-size: 5rem; margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+.btn-verify {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-family: 'Orbitron';
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* O Card de Revelação */
+.reveal-card {
+    background: linear-gradient(180deg, #1a1a1f 0%, #0b0b0e 100%);
+    border-radius: 40px;
+    padding: 40px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    margin-bottom: 30px;
+}
+
+/* ANIMAÇÃO DO EMOJI */
+.emoji-animated {
+    font-size: 6rem;
+    margin: 20px 0;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite, pulse-glow 2s infinite alternate;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse-glow {
+    0% { filter: drop-shadow(0 0 5px rgba(255,255,255,0.1)); }
+    100% { filter: drop-shadow(0 0 20px rgba(255,255,255,0.4)); }
+}
+
+/* Estilo Dinâmico para o Impostor (Vermelho) */
+.card-impostor { border-color: #ff4444 !important; background: linear-gradient(180deg, #441111 0%, #0b0b0e 100%) !important; }
+.card-impostor .role-title-reveal { color: #ff4444; }
+
+.btn-next-player {
+    background: white;
+    color: black;
+    width: 100%;
+    padding: 20px;
+    border-radius: 50px;
+    font-weight: 900;
+    border: none;
+    font-family: 'Orbitron';
+    cursor: pointer;
+}
+/* Efeito de Giro 3D */
+.flip-card {
+    background-color: transparent;
+    width: 300px;
+    height: 400px;
+    perspective: 1000px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* Classe que o JS vai adicionar para virar */
+.is-flipped { transform: rotateY(180deg); }
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.flip-card-front {
+    background: linear-gradient(145deg, #1a1a1f, #000);
+    color: white;
+}
+
+.flip-card-back {
+    background: linear-gradient(180deg, #1a1a1f 0%, #0b0b0e 100%);
+    transform: rotateY(180deg);
+}
+
+/* ANIMAÇÃO PRO DO EMOJI */
+.emoji-animated-pro {
+    font-size: 7rem;
+    margin: 15px 0;
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.2));
+    animation: floatPro 3s ease-in-out infinite;
+}
+
+@keyframes floatPro {
+    0%, 100% { transform: translateY(0) scale(1); filter: brightness(1); }
+    50% { transform: translateY(-20px) scale(1.1); filter: brightness(1.3); }
+}
+
+.txt-top-secret { font-family: 'Orbitron'; font-weight: 900; letter-spacing: 3px; margin: 10px 0; }
+.lock-emoji { font-size: 4rem; animation: pulseLock 2s infinite; }
+
+@keyframes pulseLock {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+#step-identidade, #step-carta {
+    transition: opacity 0.4s ease-in-out;
+}
+.step-container {
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease;
+    opacity: 1;
+}
+
+.fade-out {
+    opacity: 0;
+    transform: scale(0.95);
+}
+/* Garante que o modal de passagem seja visto */
+.modal-noir-premium {
+    z-index: 99999 !important;
+    background: #000; /* Fundo sólido para não bugar */
+}
+
+/* Força os passos a serem visíveis quando ativos */
+#step-identidade, #step-carta, #step-final {
+    transition: opacity 0.5s ease-in-out;
+    width: 100%;
+}
+
+/* Classe utilitária para garantir visibilidade */
+.fade-in-visible {
+    opacity: 1 !important;
+    display: block !important;
+}

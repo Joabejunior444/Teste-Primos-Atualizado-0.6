@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOMB SQUAD | Red Alert</title>
+    <link rel="stylesheet" href="css/bomba.css">
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="fire-overlay"></div>
+
+    <div class="app-wrapper">
+        <header class="main-header">
+            <button class="nav-circle">←</button>
+            <h1 class="main-logo">BOMB SQUAD</h1>
+            <button class="nav-circle" onclick="openHelp()">?</button>
+        </header>
+
+        <main class="config-grid">
+            <div class="glass-card" onclick="openPlayerModal()">
+                <span class="card-label">JOGADORES</span>
+                <span class="card-icon">👤</span>
+                <span class="card-value" id="player-count">0</span>
+                <span class="card-subtext">NA RODA</span>
+            </div>
+
+            <div class="glass-card" onclick="openCategories()">
+    <span class="card-label">CATEGORIAS</span>
+    <span class="card-icon">🌍</span>
+    <span class="card-value color-red">GERAL</span>
+</div>
+        </main>
+
+        <footer class="footer-action">
+            <button class="btn-ignite" onclick="startGame()">
+                <span class="fire-emoji">🔥</span> INICIAR OPERAÇÃO
+            </button>
+        </footer>
+    </div>
+
+    <div id="player-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h2 class="modal-title">JOGADORES</h2>
+        
+        <div class="input-box">
+            <input type="text" id="new-player-name" placeholder="NOME DO ALUNO..." autocomplete="off">
+            <button id="add-btn" onclick="addPlayer()">ADD</button>
+        </div>
+        
+        <div id="player-list-render" class="custom-scroll"></div>
+
+        <button class="btn-save-list" onclick="saveAndClose()">SALVAR LISTA</button>
+    </div>
+</div>
+    <div id="help-modal" class="modal-overlay hidden">
+    <div class="modal-help-card">
+        <button class="modal-close" onclick="closeHelp()">×</button>
+        <h2 class="help-title">Como jogar</h2>
+        
+        <div class="help-content">
+            <div class="help-slide active" id="slide-1">
+                <div class="help-icon-box">📝</div>
+                <h3>Desafio aparece</h3>
+                <p>Uma vez que a contagem regressiva termine, um desafio aparece na tela (como nomear marcas de carros) e o jogador que começa é escolhido.</p>
+            </div>
+
+            <div class="help-slide" id="slide-2">
+                <div class="help-icon-box">💭</div>
+                <h3>Respostas rápidas</h3>
+                <p>Façam o telefone circular no círculo! Todos devem dizer rapidamente respostas que correspondam ao desafio. Continuem sem parar!</p>
+            </div>
+
+            <div class="help-slide" id="slide-3">
+                <div class="help-icon-box-red">💣</div>
+                <h3>Bomba explode</h3>
+                <p>Quando o temporizador chegar a zero, a bomba explode! Quem estiver segurando o telefone nesse momento perde a rodada!</p>
+            </div>
+        </div>
+
+        <div class="help-dots">
+            <span class="dot active" onclick="showSlide(1)"></span>
+            <span class="dot" onclick="showSlide(2)"></span>
+            <span class="dot" onclick="showSlide(3)"></span>
+        </div>
+    </div>
+</div>
+<div id="category-modal" class="modal-overlay hidden">
+    <div class="modal-card custom-scroll" style="max-height: 80vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeCategories()">×</button>
+        <h2 class="modal-title" style="margin-bottom: 20px;">Escolha as categorias</h2>
+        
+        <div class="category-list">
+            <div class="category-item active" onclick="selectCategory('GERAL', this)">
+                <div class="cat-icon">🌍</div>
+                <div class="cat-info">
+                    <h3>Conhecimento Geral</h3>
+                    <p>De animais a capitais – teste seu conhecimento mundial</p>
+                </div>
+                <div class="cat-status">✔</div>
+            </div>
+
+            <div class="category-item locked">
+                <div class="cat-icon">⚡</div>
+                <div class="cat-info">
+                    <h3>Pensamento Rápido</h3>
+                    <p>Respostas rápidas, reflexos mais rápidos.</p>
+                </div>
+                <div class="cat-status">🔒</div>
+            </div>
+
+            <div class="category-item locked">
+                <div class="cat-icon">⚽</div>
+                <div class="cat-info">
+                    <h3>Futebol</h3>
+                    <p>Gols, lendas e cantos – o belo jogo aguarda</p>
+                </div>
+                <div class="cat-status">🔒</div>
+                
+            </div>
+        </div>
+        <div class="category-item locked" onclick="selectCategory('VIDA', this)">
+    <div class="cat-icon">🏠</div>
+    <div class="cat-info">
+        <h3>Vida cotidiana</h3>
+        <p>As pequenas coisas que compõem sua rotina diária</p>
+    </div>
+    <div class="cat-status">🔒</div>
+</div>
+
+    </div>
+</div>
+<div id="plus-modal" class="modal-overlay hidden">
+    <div class="modal-card-plus">
+        <button class="modal-close" onclick="closePlus()">×</button>
+        
+        <div class="plus-header">
+            <div class="crown-icon">👑</div>
+            <h2 class="plus-title">PRIMOS <span>PLUS</span></h2>
+            <p class="plus-subtitle">ACESSO TOTAL AOS JOGOS</p>
+        </div>
+
+        <ul class="plus-features">
+            <li><span>✔</span> Narrador com Vozes Reais (IA)</li>
+            <li><span>✔</span> Modo Chaos (Papéis Exclusivos)</li>
+            <li><span>🚫</span> Experiência sem anúncios</li>
+        </ul>
+
+        <div class="plus-plans">
+            <div class="plan-card featured">
+                <div class="plan-badge">POUPE 45%</div>
+                <div class="plan-info">
+                    <h3>Plano Anual</h3>
+                    <p>12 MESES DE ACESSO</p>
+                </div>
+                <div class="plan-price">
+                    <span class="old-price">R$ 39,90</span>
+                    <span class="current-price">R$ 3,32 <span>/mês</span></span>
+                </div>
+            </div>
+
+            <div class="plan-card">
+                <div class="plan-info">
+                    <h3>Mensal</h3>
+                    <p>COBRADO MENSALMENTE</p>
+                </div>
+                <div class="plan-price">R$ 9,90</div>
+            </div>
+        </div>
+
+        <button class="btn-activate">ATIVAR AGORA</button>
+
+        <div class="plus-footer">
+            <p>RESGATAR CÓDIGO DE ACESSO</p>
+            <div class="resgate-box">
+                <input type="text" placeholder="DIGITE AQUI">
+                <button>RESGATAR</button>
+            </div>
+            <div class="legal-links">
+                <a href="#">Termos de Uso</a> | <a href="#">Política de Privacidade</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="js/bomba.js"></script>
+</body>
+</html>
